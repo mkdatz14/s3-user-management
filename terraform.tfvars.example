@@ -1,5 +1,6 @@
 # organization = "mkdatz"
-# hcp_management_workspace = "s3-hcp-management"
+# project_id is set by s3-hcp-management in the managed HCP Terraform workspace.
+# Only set it here when testing this repo locally outside that workspace.
 # project_id = "prj-..."
 
 team_members = {

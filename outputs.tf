@@ -1,6 +1,6 @@
 output "project_id" {
   description = "S3 Examples project ID."
-  value       = local.s3_project_id
+  value       = var.project_id
 }
 
 output "team_names" {
