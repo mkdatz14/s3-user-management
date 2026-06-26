@@ -1,5 +1,5 @@
 # organization = "mkdatz"
-# project_name = "S3 Examples"
+# hcp_management_workspace = "s3-hcp-management"
 
 team_members = {
   developers = []

@@ -4,10 +4,10 @@ variable "organization" {
   default     = "mkdatz"
 }
 
-variable "project_name" {
-  description = "Existing HCP Terraform project to manage access for."
+variable "hcp_management_workspace" {
+  description = "HCP Terraform workspace that creates the S3 Examples project and exposes its project_id output."
   type        = string
-  default     = "S3 Examples"
+  default     = "s3-hcp-management"
 }
 
 variable "team_members" {

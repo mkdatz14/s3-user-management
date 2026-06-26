@@ -8,7 +8,7 @@ data "tfe_organization" "org" {
   name = local.organization
 }
 
-data "tfe_project" "s3" {
-  name         = var.project_name
+data "tfe_outputs" "s3_hcp_management" {
   organization = local.organization
+  workspace    = var.hcp_management_workspace
 }
