@@ -2,22 +2,15 @@ locals {
   terraform_managed_teams = {
     s3-developers = {
       access_level = "write"
-      organization_access = {
-        manage_workspaces = true
-      }
-      members = var.team_members.developers
+      members      = var.team_members.developers
     }
     s3-operators = {
       access_level = "maintain"
-      organization_access = {
-        manage_workspaces = true
-      }
-      members = var.team_members.operators
+      members      = var.team_members.operators
     }
     s3-viewers = {
-      access_level        = "read"
-      organization_access = {}
-      members             = var.team_members.viewers
+      access_level = "read"
+      members      = var.team_members.viewers
     }
   }
 
@@ -41,12 +34,6 @@ resource "tfe_team" "managed_teams" {
 
   name         = each.key
   organization = local.organization
-
-  organization_access {
-    manage_workspaces       = lookup(each.value.organization_access, "manage_workspaces", false)
-    manage_policies         = lookup(each.value.organization_access, "manage_policies", false)
-    manage_policy_overrides = lookup(each.value.organization_access, "manage_policy_overrides", false)
-  }
 }
 
 resource "tfe_organization_membership" "managed_users" {
