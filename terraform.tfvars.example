@@ -1,0 +1,8 @@
+# organization = "mkdatz"
+# project_name = "S3 Examples"
+
+team_members = {
+  developers = []
+  operators  = []
+  viewers    = []
+}
