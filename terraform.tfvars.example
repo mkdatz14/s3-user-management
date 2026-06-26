@@ -1,5 +1,6 @@
 # organization = "mkdatz"
 # hcp_management_workspace = "s3-hcp-management"
+# project_id = "prj-..."
 
 team_members = {
   developers = []

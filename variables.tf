@@ -10,6 +10,12 @@ variable "hcp_management_workspace" {
   default     = "s3-hcp-management"
 }
 
+variable "project_id" {
+  description = "Existing S3 Examples project ID. When unset, this is read from the hcp_management_workspace outputs."
+  type        = string
+  default     = null
+}
+
 variable "team_members" {
   description = "Team members to invite and assign, keyed by team name."
   type = object({

@@ -1,5 +1,7 @@
 locals {
-  organization = var.organization
+  organization          = var.organization
+  management_project_id = try(data.tfe_outputs.s3_hcp_management.values.project_id, null)
+  s3_project_id         = var.project_id != null && trimspace(var.project_id) != "" ? var.project_id : local.management_project_id
 }
 
 provider "tfe" {}

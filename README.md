@@ -23,7 +23,7 @@ This repo does not create the `S3 Examples` project, S3 workload workspaces, or 
 
 - Terraform 1.15.5+
 - HCP Terraform user or team token with permissions to manage teams, organization memberships, and project access.
-- The `S3 Examples` project and `s3-user-management` HCP Terraform workspace must already exist. They are created by `s3-hcp-management`, which must have a successful run exposing the `project_id` output.
+- The `S3 Examples` project and `s3-user-management` HCP Terraform workspace must already exist. They are created by `s3-hcp-management`, which should have a successful run exposing the `project_id` output. If that output is not available yet, set `project_id` directly.
 
 Export your token before running locally:
 
@@ -71,4 +71,5 @@ terraform apply
 | --- | --- | --- |
 | `organization` | `mkdatz` | HCP Terraform organization name. |
 | `hcp_management_workspace` | `s3-hcp-management` | Workspace that creates the S3 project and exposes its `project_id` output. |
+| `project_id` | `null` | Existing S3 project ID to use when the management workspace output is not available. |
 | `team_members` | `{}` | Email lists for developers, operators, and viewers. |

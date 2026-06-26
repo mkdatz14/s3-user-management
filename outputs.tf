@@ -1,6 +1,6 @@
 output "project_id" {
   description = "S3 Examples project ID."
-  value       = data.tfe_outputs.s3_hcp_management.values.project_id
+  value       = local.s3_project_id
 }
 
 output "team_names" {
