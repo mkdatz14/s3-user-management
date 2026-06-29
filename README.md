@@ -22,14 +22,16 @@ This repo does not create the `S3 Examples` project, S3 workload workspaces, or 
 ## Prerequisites
 
 - Terraform 1.15.5+
-- HCP Terraform user or team token with permissions to manage teams, organization memberships, and project access.
+- HCP Terraform user or team token with permissions to manage teams, organization memberships, and project access. The token must belong to an organization owner or to a team with `manage_teams`, `manage_membership`, and project-management permissions in the target organization.
 - The `S3 Examples` project and `s3-user-management` HCP Terraform workspace must already exist. They are created by `s3-hcp-management`, which also sets the `project_id` Terraform variable for this workspace.
 
-Export your token before running locally:
+Set the token as the sensitive Terraform variable `tfe_token`. For the HCP Terraform workspace, add it under **Variables > Terraform variables** and mark it sensitive. For local runs, export it before planning or applying:
 
 ```sh
-export TFE_TOKEN="<your-hcp-terraform-token>"
+export TF_VAR_tfe_token="<your-hcp-terraform-token>"
 ```
+
+Do not rely on the HCP Terraform run token or a default CLI credential for this repo. Those tokens may be able to start the run but still receive `resource not found` from the Teams API when creating teams.
 
 ## Configuration
 
@@ -70,5 +72,6 @@ terraform apply
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `organization` | `mkdatz` | HCP Terraform organization name. |
+| `tfe_token` | Required | Sensitive HCP Terraform token with permission to manage teams, memberships, and project access. |
 | `project_id` | Set by `s3-hcp-management` | Existing S3 project ID created by `s3-hcp-management`. |
 | `team_members` | `{}` | Email lists for developers, operators, and viewers. |

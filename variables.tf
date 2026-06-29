@@ -4,6 +4,13 @@ variable "organization" {
   default     = "mkdatz"
 }
 
+variable "tfe_token" {
+  description = "HCP Terraform token for a user or team with permission to manage teams, memberships, and project access in the organization."
+  type        = string
+  sensitive   = true
+  nullable    = false
+}
+
 variable "project_id" {
   description = "Existing S3 Examples project ID created by s3-hcp-management."
   type        = string
