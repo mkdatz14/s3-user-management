@@ -33,13 +33,13 @@ resource "tfe_team" "managed_teams" {
   for_each = local.terraform_managed_teams
 
   name         = each.key
-  organization = local.organization
+  organization = data.tfe_organization.org.name
 }
 
 resource "tfe_organization_membership" "managed_users" {
   for_each = local.all_member_emails
 
-  organization = local.organization
+  organization = data.tfe_organization.org.name
   email        = each.value
 }
 
