@@ -3,6 +3,7 @@ locals {
 }
 
 provider "tfe" {
+  token = var.tfe_token
 }
 
 data "tfe_organization" "org" {
