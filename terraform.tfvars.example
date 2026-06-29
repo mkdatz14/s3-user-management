@@ -1,9 +1,10 @@
+# Reference only. Runtime values are managed as HCP Terraform workspace variables.
+
 # organization = "mkdatz"
-# Set locally with TF_VAR_tfe_token or as a sensitive Terraform variable in HCP Terraform.
+# Set tfe_token as a sensitive Terraform variable in the HCP Terraform workspace.
 # tfe_token = "<hcp-terraform-token-with-manage-teams-permission>"
 
 # project_id is set by s3-hcp-management in the managed HCP Terraform workspace.
-# Only set it here when testing this repo locally outside that workspace.
 # project_id = "prj-..."
 
 team_members = {

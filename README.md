@@ -25,26 +25,16 @@ This repo does not create the `S3 Examples` project, S3 workload workspaces, or 
 - HCP Terraform user or team token with permissions to manage teams, organization memberships, and project access. The token must belong to an organization owner or to a team with `manage_teams`, `manage_membership`, and project-management permissions in the target organization.
 - The `S3 Examples` project and `s3-user-management` HCP Terraform workspace must already exist. They are created by `s3-hcp-management`, which also sets the `project_id` Terraform variable for this workspace.
 
-Set the token as the sensitive Terraform variable `tfe_token`. For the HCP Terraform workspace, add it under **Variables > Terraform variables** and mark it sensitive. For local runs, export it before planning or applying:
-
-```sh
-export TF_VAR_tfe_token="<your-hcp-terraform-token>"
-```
-
-Do not rely on the HCP Terraform run token or a default CLI credential for this repo. Those tokens may be able to start the run but still receive `resource not found` from the Teams API when creating teams.
+Set `tfe_token` as a sensitive Terraform variable in the `s3-user-management` HCP Terraform workspace under **Variables > Terraform variables**.
 
 ## Configuration
 
-Create `terraform.tfvars` from the example:
+Configure this repo through Terraform variables in the HCP Terraform workspace. The `project_id` variable is managed by `s3-hcp-management`; add `tfe_token` manually as sensitive, and set `team_members` as an HCL Terraform variable when assigning users.
 
-```sh
-cp terraform.tfvars.example terraform.tfvars
-```
-
-Set the member email lists:
+Example `team_members` workspace variable value:
 
 ```hcl
-team_members = {
+{
   developers = [
     "developer@example.com"
   ]
@@ -59,13 +49,17 @@ team_members = {
 
 Keep a list empty if you want to create the team without inviting members yet.
 
-## Usage
+## HCP Terraform Run
 
-```sh
-terraform init
-terraform plan
-terraform apply
-```
+This repository is intended to run through the VCS-connected `s3-user-management` HCP Terraform workspace. Commit changes to the connected branch, then review and apply the run in HCP Terraform.
+
+After apply, confirm the differentiated project access grants in the workspace run or state outputs. The `team_project_access` output is keyed by team name and includes the HCP Terraform project access ID plus the built-in access role assigned to that team:
+
+| Team | Expected access |
+| --- | --- |
+| `s3-developers` | `write` |
+| `s3-operators` | `maintain` |
+| `s3-viewers` | `read` |
 
 ## Variables
 
