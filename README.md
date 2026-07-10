@@ -47,6 +47,9 @@ Example `team_members` workspace variable value:
 }
 ```
 
+<img width="581" height="436" alt="image" src="https://github.com/user-attachments/assets/b2dbc1ac-6b41-4eeb-ad68-c89ae2b2acd4" />
+
+
 Keep the list empty if you want to create the team without inviting members yet.
 
 ## HCP Terraform Run
