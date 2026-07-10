@@ -29,7 +29,7 @@ Set `tfe_token` as a sensitive Terraform variable in the `s3-user-management` HC
 
 ## Configuration
 
-Configure this repo through Terraform variables in the HCP Terraform workspace. The `project_id` variable is managed by `s3-hcp-management`; add `tfe_token` manually as sensitive, and set `team_members` as an HCL Terraform variable when assigning users.
+Configure this repo through Terraform variables in the HCP Terraform workspace. The `project_id` variable is managed by `s3-hcp-management`; add `tfe_token` manually as sensitive, and set `team_members` as an HCL Terraform variable in the HCP Terraform UI when assigning users.
 
 Example `team_members` workspace variable value:
 
@@ -68,4 +68,4 @@ After apply, confirm the project access grants in the workspace run. The `team_p
 | `organization` | `mkdatz` | HCP Terraform organization name. |
 | `tfe_token` | Required | Sensitive HCP Terraform token with permission to manage teams, memberships, and project access. |
 | `project_id` | Set by `s3-hcp-management` | Existing S3 project ID created by `s3-hcp-management`. |
-| `team_members` | `{}` | Email lists for developers, operators, and viewers. |
+| `team_members` | `{}` | List of emails of users for developers, operators, and viewer roles. |
